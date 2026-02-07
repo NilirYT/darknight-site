@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>DarkNight</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: #0b0f0b;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* ===== ОСНОВНОЙ ЭКРАН ===== */
+.intro {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    /* DayZ стиль БЕЗ картинок */
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.9)),
+        repeating-linear-gradient(
+            90deg,
+            #1a1f1a 0px,
+            #1a1f1a 60px,
+            #161b16 60px,
+            #161b16 120px
+        );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== ТУМАН ===== */
+.fog {
+    position: absolute;
+    inset: -50%;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(200,200,200,0.12), transparent 60%),
+        radial-gradient(circle at 70% 60%, rgba(200,200,200,0.1), transparent 65%);
+    animation: fogMove 35s linear infinite;
+    z-index: 1;
+}
+
+@keyframes fogMove {
+    from { transform: translateX(-10%); }
+    to   { transform: translateX(10%); }
+}
+
+/* ===== СНЕГ ===== */
+.snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: snow 15s linear infinite;
+    opacity: 0.5;
+    z-index: 2;
+}
+
+@keyframes snow {
+    from { background-position: 0 0; }
+    to   { background-position: 0 800px; }
+}
+
+/* ===== ГИРЛЯНДА ===== */
+.garland {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 35px;
+    background: repeating-linear-gradient(
+        90deg,
+        red 0 15px,
+        yellow 15px 30px,
+        green 30px 45px,
+        blue 45px 60px
+    );
+    box-shadow: 0 0 20px rgba(255,255,255,0.7);
+    z-index: 4;
+}
+
+/* ===== SVG ЗОМБИ ===== */
+.zombie {
+    width: 220px;
+    z-index: 3;
+    animation: zombieIdle 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px black);
+}
+
+@keyframes zombieIdle {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* ===== ТЕКСТ ===== */
+.title {
+    margin-top: 25px;
+    font-size: 64px;
+    letter-spacing: 6px;
+    color: darkred;
+    text-shadow: 0 0 20px red, 0 0 40px black;
+    z-index: 3;
+}
+
+/* ===== DISCORD КНОПКА ===== */
+.discord {
+    margin-top: 35px;
+    padding: 18px 70px;
+    font-size: 26px;
+    color: white;
+    text-decoration: none;
+    border: 3px solid #5865F2;
+    background: rgba(88,101,242,0.15);
+    box-shadow: 0 0 30px rgba(88,101,242,0.6);
+    z-index: 3;
+    transition: 0.3s;
+}
+
+.discord:hover {
+    background: #5865F2;
+    box-shadow: 0 0 50px #5865F2;
+}
+</style>
+</head>
+
+<body>
+
+<section class="intro">
+    <div class="garland"></div>
+    <div class="fog"></div>
+    <div class="snow"></div>
+
+    <!-- SVG ЗОМБИ -->
+    <svg class="zombie" viewBox="0 0 200 260">
+        <rect x="30" y="20" width="140" height="160" rx="30" fill="#2e4d3a"/>
+        <circle cx="75" cy="80" r="10" fill="red"/>
+        <circle cx="125" cy="80" r="10" fill="red"/>
+        <rect x="65" y="120" width="70" height="12" fill="#111"/>
+    </svg>
+
+    <div class="title">DarkNight</div>
+
+    <a class="discord" href="https://discord.gg/ywRRCnaJC7" target="_blank">
+        JOIN DISCORD
+    </a>
+</section>
+
+</body>
+</html>
